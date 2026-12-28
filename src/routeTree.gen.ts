@@ -10,33 +10,87 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FilmsRouteImport } from './routes/films'
+import { Route as MultiversesRouteImport } from './routes/multiverses'
+import { Route as SeriesRouteImport } from './routes/series'
+import { Route as MultiversesRouteImport } from './routes/multiverses.'
+import { Route as SeriesRouteImport } from './routes/series.'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FilmsRoute = FilmsRouteImport.update({
+  id: '/films',
+  path: '/films',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MultiversesRoute = MultiversesRouteImport.update({
+  id: '/multiverses',
+  path: '/multiverses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeriesRoute = SeriesRouteImport.update({
+  id: '/series',
+  path: '/series',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MultiversesRoute = MultiversesRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MultiversesRoute,
+} as any)
+const SeriesRoute = SeriesRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SeriesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/films': typeof FilmsRoute
+  '/multiverses': typeof MultiversesRouteWithChildren
+  '/series': typeof SeriesRouteWithChildren
+  '/multiverses/': typeof MultiversesRoute
+  '/series/': typeof SeriesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/films': typeof FilmsRoute
+  '/multiverses': typeof MultiversesRoute
+  '/series': typeof SeriesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/films': typeof FilmsRoute
+  '/multiverses': typeof MultiversesRouteWithChildren
+  '/series': typeof SeriesRouteWithChildren
+  '/multiverses/': typeof MultiversesRoute
+  '/series/': typeof SeriesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/films' | '/multiverses' | '/series' | '/multiverses/' | '/series/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/films' | '/multiverses' | '/series'
+  id:
+    | '__root__'
+    | '/'
+    | '/films'
+    | '/multiverses'
+    | '/series'
+    | '/multiverses/'
+    | '/series/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FilmsRoute: typeof FilmsRoute
+  MultiversesRoute: typeof MultiversesRouteWithChildren
+  SeriesRoute: typeof SeriesRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +102,72 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/films': {
+      id: '/films'
+      path: '/films'
+      fullPath: '/films'
+      preLoaderRoute: typeof FilmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/multiverses': {
+      id: '/multiverses'
+      path: '/multiverses'
+      fullPath: '/multiverses'
+      preLoaderRoute: typeof MultiversesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/series': {
+      id: '/series'
+      path: '/series'
+      fullPath: '/series'
+      preLoaderRoute: typeof SeriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/multiverses/': {
+      id: '/multiverses/'
+      path: '/'
+      fullPath: '/multiverses/'
+      preLoaderRoute: typeof MultiversesRouteImport
+      parentRoute: typeof MultiversesRoute
+    }
+    '/series/': {
+      id: '/series/'
+      path: '/'
+      fullPath: '/series/'
+      preLoaderRoute: typeof SeriesRouteImport
+      parentRoute: typeof SeriesRoute
+    }
   }
 }
 
+interface MultiversesRouteChildren {
+  MultiversesRoute: typeof MultiversesRoute
+}
+
+const MultiversesRouteChildren: MultiversesRouteChildren = {
+  MultiversesRoute: MultiversesRoute,
+}
+
+const MultiversesRouteWithChildren = MultiversesRoute._addFileChildren(
+  MultiversesRouteChildren,
+)
+
+interface SeriesRouteChildren {
+  SeriesRoute: typeof SeriesRoute
+}
+
+const SeriesRouteChildren: SeriesRouteChildren = {
+  SeriesRoute: SeriesRoute,
+}
+
+const SeriesRouteWithChildren =
+  SeriesRoute._addFileChildren(SeriesRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FilmsRoute: FilmsRoute,
+  MultiversesRoute: MultiversesRouteWithChildren,
+  SeriesRoute: SeriesRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
