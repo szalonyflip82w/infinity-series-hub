@@ -9,7 +9,7 @@ import { CatalogError, CatalogNotFound } from "@/components/route-states";
 import { Button } from "@/components/ui/button";
 import { catalogQueryOptions } from "@/lib/catalog.queries";
 
-export const Route = createFileRoute("/series/")({
+export const Route = createFileRoute("/series/$id")({
   loader: async ({ context, params }) => {
     const catalog = await context.queryClient.ensureQueryData(catalogQueryOptions);
     if (!catalog.series.some((series) => series.id === params.id)) throw notFound();
